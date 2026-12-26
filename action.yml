@@ -1,0 +1,70 @@
+name: 'Parny Alert Action'
+author: 'Parny'
+description: 'Send alerts from GitHub Actions to Parny (parny.io) when a deploy, build, or workflow fails, and resolve them when it recovers.'
+
+branding:
+  icon: 'bell'
+  color: 'purple'
+
+inputs:
+  webhook_url:
+    description: 'Full Parny Webhook URL (https://webhook.parny.io/alert/<service_token> or https://api.parny.io/alert/<service_token>). Store this value in a GitHub secret.'
+    required: true
+  alert_name:
+    description: 'Alert name. Empty uses "GitHub Actions: <workflow> failed". Keep this identical on firing and resolved steps so Parny can match the open alert.'
+    required: false
+    default: ''
+  alert_description:
+    description: 'Alert description. GitHub context is appended when include_github_context is true.'
+    required: false
+    default: ''
+  alert_severity:
+    description: 'Alert severity. Empty uses HIGH for firing alerts and info for resolved alerts.'
+    required: false
+    default: ''
+  alert_service:
+    description: 'Service name sent to Parny. Keep this identical on firing and resolved steps so Parny can match the open alert.'
+    required: false
+    default: 'GitHub Actions'
+  alert_instance:
+    description: 'Instance identifier. Empty uses "<owner>/<repo>@<ref_name>". Keep this identical on firing and resolved steps so Parny can match the open alert.'
+    required: false
+    default: ''
+  alert_status:
+    description: 'Alert status. Use firing to open an alert, or resolved to auto-resolve the matching open alert with the same alert_name, alert_instance, and alert_service.'
+    required: false
+    default: 'firing'
+  alert_date:
+    description: 'Alert timestamp. Empty uses the current ISO 8601 UTC time.'
+    required: false
+    default: ''
+  include_github_context:
+    description: 'When true, append repository, workflow, job, event, branch, commit SHA, actor, and run URL to alert_description.'
+    required: false
+    default: 'true'
+  fail_on_error:
+    description: 'When true, fail the step if the webhook request fails. When false, log a warning and continue.'
+    required: false
+    default: 'true'
+  timeout_seconds:
+    description: 'HTTP timeout in seconds. Must be an integer from 1 to 300.'
+    required: false
+    default: '15'
+  allow_insecure_url:
+    description: 'When false, http:// webhook URLs are allowed only for localhost. Set true to allow other http:// URLs.'
+    required: false
+    default: 'false'
+
+outputs:
+  success:
+    description: 'true when Parny accepted the alert, otherwise false.'
+  status_code:
+    description: 'HTTP status code returned by the webhook, or empty when no response was received.'
+  response_message:
+    description: 'Message returned by Parny, or the error message when the request failed.'
+  alert_status:
+    description: 'Normalized alert status that was sent: firing or resolved.'
+
+runs:
+  using: 'node24'
+  main: 'index.js'
