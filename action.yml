@@ -1,6 +1,6 @@
 name: 'Parny Alert Action'
 author: 'Parny'
-description: 'Send alerts from GitHub Actions to Parny (parny.io) when a deploy, build, or workflow fails, and resolve them when it recovers.'
+description: 'Send firing and auto-resolved alerts to Parny (parny.io) from GitHub Actions workflows.'
 
 branding:
   icon: 'bell'
